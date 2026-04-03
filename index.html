@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEY Promotions | Pretoria's Finest Events</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #050508;
+      --deep: #0a0a14;
+      --card: #0f0f1c;
+      --border: rgba(255,255,255,0.07);
+      --pink: #f72585;
+      --blue: #4361ee;
+      --cyan: #4cc9f0;
+      --purple: #7209b7;
+      --red: #e63946;
+      --white: #f0efff;
+      --muted: rgba(240,239,255,0.45);
+      --glow-pink: 0 0 40px rgba(247,37,133,0.35);
+      --glow-blue: 0 0 40px rgba(67,97,238,0.35);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── AMBIENT BLOBS ── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.18;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--pink); top: -200px; left: -200px; animation: float1 18s ease-in-out infinite; }
+    .blob-2 { width: 500px; height: 500px; background: var(--blue); top: 40%; right: -150px; animation: float2 22s ease-in-out infinite; }
+    .blob-3 { width: 400px; height: 400px; background: var(--cyan); bottom: 10%; left: 20%; animation: float3 16s ease-in-out infinite; }
+
+    @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,80px)} }
+    @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-80px,60px)} }
+    @keyframes float3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-60px)} }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5,5,8,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: white !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      transition: opacity 0.3s, transform 0.3s !important;
+    }
+    .nav-cta:hover { opacity: 0.85; transform: scale(1.04); color: white !important; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 12rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title span.pink { color: var(--pink); text-shadow: var(--glow-pink); }
+    .hero-title span.blue { color: var(--cyan); text-shadow: var(--glow-blue); }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: white;
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 4px 30px rgba(247,37,133,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(247,37,133,0.55); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--cyan); background: rgba(76,201,240,0.08); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--pink), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* ── SECTION SHARED ── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--pink), var(--blue), transparent);
+      opacity: 0.3;
+      margin: 0 auto;
+    }
+
+    /* ── EVENTS ── */
+    #events { background: var(--deep); }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+      cursor: pointer;
+    }
+    .event-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(247,37,133,0.2);
+      border-color: rgba(247,37,133,0.3);
+    }
+
+    .event-banner {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,20,0.95) 0%, transparent 60%);
+    }
+
+    .banner-tempo {
+      background: linear-gradient(135deg, #0a0a20, #1a0530, #2d0050);
+    }
+    .banner-tempo::before {
+      content: 'TEMPO';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 8rem;
+      color: rgba(255,255,255,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+    }
+
+    .banner-oweek {
+      background: linear-gradient(135deg, #0d1a3a, #0a2060, #001880);
+    }
+    .banner-oweek::before {
+      content: 'O-WEEK';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      color: rgba(255,255,255,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+    }
+
+    .banner-nye {
+      background: linear-gradient(135deg, #1a0010, #3a0020, #600030);
+    }
+    .banner-nye::before {
+      content: 'NYE';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 9rem;
+      color: rgba(255,255,255,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      letter-spacing: 0.2em;
+    }
+
+    .banner-y2k {
+      background: linear-gradient(135deg, #001520, #002540, #003a60);
+    }
+
+    .event-tag {
+      position: relative;
+      z-index: 2;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+
+    .tag-pink { background: rgba(247,37,133,0.2); color: var(--pink); border: 1px solid rgba(247,37,133,0.3); }
+    .tag-blue { background: rgba(67,97,238,0.2); color: var(--cyan); border: 1px solid rgba(76,201,240,0.3); }
+    .tag-purple { background: rgba(114,9,183,0.2); color: #b060ff; border: 1px solid rgba(114,9,183,0.3); }
+    .tag-red { background: rgba(230,57,70,0.2); color: #ff6b6b; border: 1px solid rgba(230,57,70,0.3); }
+
+    .event-body { padding: 1.4rem; }
+
+    .event-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .event-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .event-meta span { color: var(--cyan); }
+
+    .event-tickets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .ticket-pill {
+      font-size: 0.7rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .ticket-pill.sold { text-decoration: line-through; opacity: 0.4; }
+    .ticket-pill.hot { border-color: rgba(247,37,133,0.4); color: var(--pink); background: rgba(247,37,133,0.08); }
+
+    .event-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .event-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .btn-ticket {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: white;
+      padding: 0.55rem 1.3rem;
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .btn-ticket:hover { opacity: 0.85; transform: scale(1.04); }
+
+    /* ── SIGNATURE ── */
+    #signature { background: var(--black); }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .sig-visual {
+      position: relative;
+      height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0020, #1a0050, #0d003a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sig-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247,37,133,0.4), transparent 70%);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%,100%{transform:scale(1); opacity:0.6}
+      50%{transform:scale(1.2); opacity:1}
+    }
+
+    .sig-word {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 7rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.06);
+      position: absolute;
+    }
+
+    .sig-crown {
+      font-size: 5rem;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 30px rgba(247,37,133,0.8));
+    }
+
+    .sig-features { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sig-feature {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      padding: 1.2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .sig-feature:hover { border-color: rgba(247,37,133,0.3); transform: translateX(6px); }
+
+    .feat-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .feat-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feat-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TICKETS ── */
+    #tickets { background: var(--deep); }
+
+    .tickets-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .ticket-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .ticket-card:hover { transform: translateY(-5px); }
+
+    .ticket-card.featured {
+      border-color: rgba(247,37,133,0.4);
+      background: linear-gradient(135deg, rgba(247,37,133,0.08), rgba(114,9,183,0.08));
+      box-shadow: 0 0 40px rgba(247,37,133,0.15);
+    }
+
+    .ticket-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .ticket-card.tier-general::before { background: linear-gradient(to right, var(--blue), var(--cyan)); }
+    .ticket-card.tier-early::before { background: linear-gradient(to right, var(--cyan), #00f0ff); }
+    .ticket-card.tier-standard::before { background: linear-gradient(to right, var(--purple), var(--pink)); }
+    .ticket-card.tier-vip::before { background: linear-gradient(to right, var(--pink), #ff9000); }
+    .ticket-card.tier-table::before { background: linear-gradient(to right, #ff9000, #ffcc00); }
+
+    .tier-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .tier-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tier-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .tier-price small {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
+
+    .tier-perks { list-style: none; margin-bottom: 1.5rem; }
+
+    .tier-perks li {
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tier-perks li:last-child { border-bottom: none; }
+    .tier-perks li::before { content: '✦'; color: var(--pink); font-size: 0.6rem; flex-shrink: 0; }
+
+    .sold-out-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: rgba(230,57,70,0.2);
+      color: #ff6b6b;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      border: 1px solid rgba(230,57,70,0.3);
+    }
+
+    /* ── VENUES ── */
+    #venues { background: var(--black); }
+
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .venue-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      background: var(--card);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .venue-card:hover { border-color: rgba(76,201,240,0.3); transform: translateY(-4px); }
+
+    .venue-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .venue-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .venue-location {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .venue-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--deep); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gal-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.4s;
+    }
+    .gal-item:hover { transform: scale(1.02); z-index: 2; }
+
+    .gal-item:nth-child(1) { grid-column: span 4; }
+    .gal-item:nth-child(2) { grid-column: span 5; }
+    .gal-item:nth-child(3) { grid-column: span 3; }
+    .gal-item:nth-child(4) { grid-column: span 3; }
+    .gal-item:nth-child(5) { grid-column: span 4; }
+    .gal-item:nth-child(6) { grid-column: span 5; }
+
+    .gal-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.15);
+      background-size: cover;
+    }
+
+    .gb1 { background: linear-gradient(135deg, #1a0030, #3d0075, #600090); }
+    .gb2 { background: linear-gradient(135deg, #00102a, #002060, #003a90); }
+    .gb3 { background: linear-gradient(135deg, #1a0010, #3a0025, #600040); }
+    .gb4 { background: linear-gradient(135deg, #001520, #002a40, #004060); }
+    .gb5 { background: linear-gradient(135deg, #0a0020, #200050, #400080); }
+    .gb6 { background: linear-gradient(135deg, #0d0015, #250030, #450055); }
+
+    .gal-label {
+      position: absolute;
+      bottom: 0.8rem;
+      left: 0.8rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ── SOCIAL ── */
+    #social { background: var(--black); }
+
+    .social-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .social-handle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--pink), var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 1.5rem 0;
+      display: block;
+    }
+
+    .social-cta-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand .nav-logo { display: block; font-size: 2.5rem; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 280px; }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul li a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p { font-size: 0.78rem; color: rgba(240,239,255,0.25); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .sig-grid { grid-template-columns: 1fr; }
+      .sig-visual { height: 260px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item { grid-column: span 1 !important; height: 160px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .section-inner { padding: 4rem 1.2rem; }
+      .tickets-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .marquee-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: inline-block;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AEY</div>
+    <ul class="nav-links">
+      <li><a href="#events">Events</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+      <li><a href="#venues">Venues</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#social" class="nav-cta">Follow Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-label">Pretoria's Premier Nightlife Experience</p>
+    <h1 class="hero-title">
+      <span class="pink">AEY</span><br />
+      <span class="blue">PRO</span>MOTIONS
+    </h1>
+    <p class="hero-sub">Premium events. Curated experiences. Unforgettable nights. From all-white soirées to sold-out NYE parties — this is AEY.</p>
+    <div class="hero-btns">
+      <a href="#events" class="btn-primary">Upcoming Events</a>
+      <a href="#tickets" class="btn-outline">Get Tickets</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">TEMPO <span class="marquee-dot"></span></span>
+      <span class="marquee-item">ALL WHITE EXPERIENCE <span class="marquee-dot"></span></span>
+      <span class="marquee-item">O-WEEK PRETORIA <span class="marquee-dot"></span></span>
+      <span class="marquee-item">NYE 2026 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">MOONSHINE TIME SQUARE <span class="marquee-dot"></span></span>
+      <span class="marquee-item">AEY KING & QUEEN <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Y2K EDITION <span class="marquee-dot"></span></span>
+      <span class="marquee-item">HOUSE · RAP · POP <span class="marquee-dot"></span></span>
+      <!-- duplicate for infinite scroll -->
+      <span class="marquee-item">TEMPO <span class="marquee-dot"></span></span>
+      <span class="marquee-item">ALL WHITE EXPERIENCE <span class="marquee-dot"></span></span>
+      <span class="marquee-item">O-WEEK PRETORIA <span class="marquee-dot"></span></span>
+      <span class="marquee-item">NYE 2026 <span class="marquee-dot"></span></span>
+      <span class="marquee-item">MOONSHINE TIME SQUARE <span class="marquee-dot"></span></span>
+      <span class="marquee-item">AEY KING & QUEEN <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Y2K EDITION <span class="marquee-dot"></span></span>
+      <span class="marquee-item">HOUSE · RAP · POP <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="section-inner">
+      <p class="section-label">What's On</p>
+      <h2 class="section-title">Upcoming Events</h2>
+      <p class="section-desc">Each AEY event is a carefully crafted experience. Premium production, curated themes, and limited tickets — secure yours before they're gone.</p>
+
+      <div class="events-grid">
+
+        <!-- TEMPO -->
+        <div class="event-card">
+          <div class="event-banner banner-tempo">
+            <span class="event-tag tag-purple">All White</span>
+          </div>
+          <div class="event-body">
+            <h3 class="event-name">TEMPO — All White Edition</h3>
+            <p class="event-meta">
+              📍 <span>Moonshine, Time Square</span> · Pretoria<br />
+              🎵 House · Rap · Pop
+            </p>
+            <div class="event-tickets">
+              <span class="ticket-pill sold">Phase 1 — SOLD OUT</span>
+              <span class="ticket-pill sold">Phase 2 — SOLD OUT</span>
+              <span class="ticket-pill hot">Phase 3 — Limited</span>
+            </div>
+            <div class="event-cta">
+              <span class="event-price">From R180</span>
+              <a href="#tickets" class="btn-ticket">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- O-WEEK -->
+        <div class="event-card">
+          <div class="event-banner banner-oweek">
+            <span class="event-tag tag-blue">University</span>
+          </div>
+          <div class="event-body">
+            <h3 class="event-name">O-Week Party 2026</h3>
+            <p class="event-meta">
+              📍 <span>Kaapstad Brauhaus</span> · Menlo Park<br />
+              🎓 Welcome Week Celebration
+            </p>
+            <div class="event-tickets">
+              <span class="ticket-pill sold">Early Bird — SOLD OUT</span>
+              <span class="ticket-pill hot">General — Available</span>
+            </div>
+            <div class="event-cta">
+              <span class="event-price">From R120</span>
+              <a href="#tickets" class="btn-ticket">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- NYE -->
+        <div class="event-card">
+          <div class="event-banner banner-nye">
+            <span class="event-tag tag-pink">Premium</span>
+          </div>
+          <div class="event-body">
+            <h3 class="event-name">NYE 2027 — New Year's Eve</h3>
+            <p class="event-meta">
+              📍 <span>The Republic ZA</span> · Hazelwood, Pretoria<br />
+              🥂 31 Dec · 6PM – 2AM · 1200 Tickets Only
+            </p>
+            <div class="event-tickets">
+              <span class="ticket-pill">Early Bird</span>
+              <span class="ticket-pill">General</span>
+              <span class="ticket-pill hot">VIP — Coming Soon</span>
+            </div>
+            <div class="event-cta">
+              <span class="event-price">From R350</span>
+              <a href="#tickets" class="btn-ticket">Get Tickets</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Y2K -->
+        <div class="event-card">
+          <div class="event-banner banner-y2k">
+            <span class="event-tag tag-blue">Themed</span>
+          </div>
+          <div class="event-body">
+            <h3 class="event-name">Y2K Theme Night</h3>
+            <p class="event-meta">
+              📍 <span>TBA · Pretoria</span><br />
+              💿 2000s inspired · Dress to impress
+            </p>
+            <div class="event-tickets">
+              <span class="ticket-pill">Early Bird</span>
+              <span class="ticket-pill">General</span>
+            </div>
+            <div class="event-cta">
+              <span class="event-price">TBA</span>
+              <a href="#social" class="btn-ticket">Stay Updated</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SIGNATURE EXPERIENCE -->
+  <section id="signature">
+    <div class="section-inner">
+      <div class="sig-grid">
+        <div class="sig-visual">
+          <div class="sig-glow"></div>
+          <div class="sig-word">AEY</div>
+          <div class="sig-crown">👑</div>
+        </div>
+        <div>
+          <p class="section-label">The AEY Experience</p>
+          <h2 class="section-title">More Than Just A Party</h2>
+          <p class="section-desc" style="margin-bottom:2rem;">Every AEY event is produced to the highest standard. From the moment you walk in to the moment you leave — every detail is intentional.</p>
+          <div class="sig-features">
+            <div class="sig-feature">
+              <div class="feat-icon">📸</div>
+              <div>
+                <p class="feat-title">Professional Photography & Video</p>
+                <p class="feat-desc">On-site photographers and videographers capture every moment. Your night documented in style.</p>
+              </div>
+            </div>
+            <div class="sig-feature">
+              <div class="feat-icon">👑</div>
+              <div>
+                <p class="feat-title">AEY King & Queen</p>
+                <p class="feat-desc">Best dressed male and female crowned at every event. Winners featured across all AEY platforms.</p>
+              </div>
+            </div>
+            <div class="sig-feature">
+              <div class="feat-icon">🎵</div>
+              <div>
+                <p class="feat-title">Curated Lineups</p>
+                <p class="feat-desc">House, rap, and pop blended by top Pretoria DJs. Sound designed for the crowd, every time.</p>
+              </div>
+            </div>
+            <div class="sig-feature">
+              <div class="feat-icon">✨</div>
+              <div>
+                <p class="feat-title">Themed Experiences</p>
+                <p class="feat-desc">All-white, Y2K, NYE elegance — each event has a unique concept and dress code.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKETS -->
+  <section id="tickets">
+    <div class="section-inner">
+      <div class="tickets-header">
+        <div>
+          <p class="section-label">Secure Your Spot</p>
+          <h2 class="section-title">Ticket Tiers</h2>
+          <p class="section-desc">AEY events sell out fast. Tickets release in phases — earlier phases are always cheapest.</p>
+        </div>
+      </div>
+
+      <div class="tickets-grid">
+
+        <div class="ticket-card tier-early">
+          <p class="tier-badge">Phase 1</p>
+          <h3 class="tier-name">Early Bird</h3>
+          <p class="tier-price">R120 <small>– R180</small></p>
+          <ul class="tier-perks">
+            <li>General entry</li>
+            <li>Limited availability</li>
+            <li>Lowest price guaranteed</li>
+            <li>Access to all event areas</li>
+          </ul>
+          <a href="#" class="btn-ticket" style="display:block;text-align:center;">Notify Me</a>
+        </div>
+
+        <div class="ticket-card tier-standard featured">
+          <p class="tier-badge">Phase 2 & 3</p>
+          <h3 class="tier-name">General Admission</h3>
+          <p class="tier-price">R180 <small>– R250</small></p>
+          <ul class="tier-perks">
+            <li>Full event access</li>
+            <li>Dance floor + bar areas</li>
+            <li>Professional photo ops</li>
+            <li>King & Queen competition entry</li>
+          </ul>
+          <a href="#" class="btn-ticket" style="display:block;text-align:center;">Buy Now</a>
+        </div>
+
+        <div class="ticket-card tier-vip">
+          <p class="tier-badge">Premium</p>
+          <h3 class="tier-name">VIP</h3>
+          <p class="tier-price">R450 <small>– R600</small></p>
+          <ul class="tier-perks">
+            <li>Priority / fast-track entry</li>
+            <li>VIP lounge access</li>
+            <li>Complimentary welcome drink</li>
+            <li>Dedicated VIP area</li>
+            <li>Professional photography</li>
+          </ul>
+          <a href="#" class="btn-ticket" style="display:block;text-align:center;">Buy Now</a>
+        </div>
+
+        <div class="ticket-card tier-table">
+          <p class="tier-badge">Group / Premium</p>
+          <h3 class="tier-name">Table Booking</h3>
+          <p class="tier-price">POA</p>
+          <ul class="tier-perks">
+            <li>Reserved table for your group</li>
+            <li>Bottle service available</li>
+            <li>Prime location on the floor</li>
+            <li>Dedicated host</li>
+            <li>Custom group experience</li>
+          </ul>
+          <a href="#social" class="btn-ticket" style="display:block;text-align:center;">Enquire via DM</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- VENUES -->
+  <section id="venues">
+    <div class="section-inner">
+      <p class="section-label">Where We Play</p>
+      <h2 class="section-title">Our Venues</h2>
+      <p class="section-desc">AEY exclusively partners with Pretoria's most prestigious venues.</p>
+      <div class="venues-grid">
+        <div class="venue-card">
+          <div class="venue-icon">🌙</div>
+          <h3 class="venue-name">Moonshine at Time Square</h3>
+          <p class="venue-location">📍 Time Square, Pretoria</p>
+          <p class="venue-desc">Home of TEMPO. State-of-the-art sound system and lighting. Pretoria's most iconic party destination.</p>
+        </div>
+        <div class="venue-card">
+          <div class="venue-icon">🏛️</div>
+          <h3 class="venue-name">The Republic ZA</h3>
+          <p class="venue-location">📍 18 Dely Rd, Hazelwood, Pretoria</p>
+          <p class="venue-desc">Home of AEY NYE. Elegant design, premium sound, underground parking. 1200 capacity.</p>
+        </div>
+        <div class="venue-card">
+          <div class="venue-icon">🍺</div>
+          <h3 class="venue-name">Kaapstad Brauhaus</h3>
+          <p class="venue-location">📍 Menlo Park, Pretoria</p>
+          <p class="venue-desc">Home of O-Week. Vibrant atmosphere loved by students and young professionals alike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-inner">
+      <p class="section-label">Captured Moments</p>
+      <h2 class="section-title">The Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gal-item"><div class="gal-bg gb1">TEMPO</div><span class="gal-label">TEMPO — All White</span></div>
+        <div class="gal-item"><div class="gal-bg gb2">NYE</div><span class="gal-label">NYE 2025</span></div>
+        <div class="gal-item"><div class="gal-bg gb3">AEY</div><span class="gal-label">AEY King & Queen</span></div>
+        <div class="gal-item"><div class="gal-bg gb4">O-WEEK</div><span class="gal-label">O-Week 2025</span></div>
+        <div class="gal-item"><div class="gal-bg gb5">Y2K</div><span class="gal-label">Y2K Night</span></div>
+        <div class="gal-item"><div class="gal-bg gb6">VIP</div><span class="gal-label">VIP Experience</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section id="social">
+    <div class="social-inner">
+      <p class="section-label" style="text-align:center;">Stay In The Loop</p>
+      <h2 class="section-title" style="text-align:center;font-size:clamp(2rem,5vw,4rem);">Never Miss An AEY Event</h2>
+      <a href="https://instagram.com/aey.promotions" target="_blank" class="social-handle">@aey.promotions</a>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto;font-size:0.95rem;line-height:1.8;">Ticket drops, theme reveals, event highlights and more. Follow us on Instagram for first access to every release.</p>
+      <div class="social-cta-row">
+        <a href="https://instagram.com/aey.promotions" target="_blank" class="btn-primary">Follow on Instagram</a>
+        <a href="#tickets" class="btn-outline">Buy Tickets</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="nav-logo">AEY</span>
+        <p>Pretoria's premier nightlife and events promoter. Premium sound, curated themes, and unforgettable experiences since day one.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Events</h4>
+        <ul>
+          <li><a href="#events">TEMPO</a></li>
+          <li><a href="#events">O-Week</a></li>
+          <li><a href="#events">NYE Party</a></li>
+          <li><a href="#events">Y2K Night</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#venues">Venues</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="https://instagram.com/aey.promotions" target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AEY Promotions. All rights reserved. Pretoria, South Africa.</p>
+      <p>18+ only · Dress code enforced · No refunds</p>
+    </div>
+  </footer>
+
+</body>
+</html>
